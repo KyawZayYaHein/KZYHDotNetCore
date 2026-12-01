@@ -33,11 +33,11 @@ DapperExample dapperExample= new DapperExample();
 //dapperExample.Delete(3);
 
 EFCoreExample eFCoreExample = new EFCoreExample();
-//eFCoreExample.Read();
+eFCoreExample.Read();
 //eFCoreExample.Edit(1);
 //eFCoreExample.Create("TestBook", "TestAuthor", "TestContent");
 //eFCoreExample.Update(4, "Testing", "Author", "TestContent");
-eFCoreExample.Delete(5);
+//eFCoreExample.Delete(5);
 
 
 

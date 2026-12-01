@@ -29,3 +29,30 @@ to prevent this. but we'll not get real time data and not updated data.
 efcore database first(manual, auto)/ code first	// we don't do code first
 
 dotnet ef dbcontext scaffold "Server=.;Database=DotNetTraining;User Id=sa;Password=sasa@123;TrustServerCertificate=True;" Microsoft.EntityFrameworkCore.SqlServer -o Models -c AppDbContext -t Tbl_Name -f
+
+
+---
+ASP .NET Core web API
+
+https://localhost:3000/api/blog
+
+CRUD
+get		=>	read
+post	=>	create
+put		=>	update (update all datas)
+patch	=>	update (update only some datas)
+delete	=>	delete
+
+blog list
+
+Soft Delete
+
+DeleteFlag = 1
+
+IsDelete
+IsActive=0/false
+
+Request Model =>3
+Response Model => success+ RespCode + Id
+DTO(Data Transefer Object) => Database
+
