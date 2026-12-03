@@ -56,3 +56,37 @@ Request Model =>3
 Response Model => success+ RespCode + Id
 DTO(Data Transefer Object) => Database
 
+
+
+-------
+
+Visual Studio Installation
+MSQL Server
+SSMS
+
+C# Basic
+SQL Basic
+
+Console App(Create Project)
+DTO(Data Transfer Object)
+Nuget Package
+ADO.NET
+Dapper
+-ORM
+-Data Model
+-AsNoTracking
+EF Core
+-AppDbContext
+-Database First
+REST API(ASP.NET Core Web API)
+-Swagger
+-Postman
+-Http Method
+-Http Status Code
+
+---------
+
+Backend API
+
+data model (data access, database) 10 column
+view model (frontend return data) 2 column

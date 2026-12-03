@@ -19,7 +19,7 @@ Console.WriteLine("Hello, World!");
 
 AdoDotNetExample adoDotNetExample=new AdoDotNetExample();
 //adoDotNetExample.Read();
-//adoDotNetExample.Create();
+adoDotNetExample.Create();
 //adoDotNetExample.Edit();
 //adoDotNetExample.Update();
 //adoDotNetExample.Delete();
@@ -33,7 +33,7 @@ DapperExample dapperExample= new DapperExample();
 //dapperExample.Delete(3);
 
 EFCoreExample eFCoreExample = new EFCoreExample();
-eFCoreExample.Read();
+//eFCoreExample.Read();
 //eFCoreExample.Edit(1);
 //eFCoreExample.Create("TestBook", "TestAuthor", "TestContent");
 //eFCoreExample.Update(4, "Testing", "Author", "TestContent");
