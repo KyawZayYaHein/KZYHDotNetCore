@@ -10,7 +10,7 @@ namespace KZYHDotNetTraining.RestApi.Controllers
     [ApiController]
     public class BlogsAdoDotNetController : ControllerBase
     {
-        private readonly string _connectionString = "Data Source=.;Initial Catalog=DotNetTraining;User ID=sa;Password=sasa@123";
+        private readonly string _connectionString = "Data Source=.;Initial Catalog=DotNetTraining;User ID=sa;Password=sasa@123;TrustServerCertificate=true";
         [HttpGet]
         public IActionResult GetBlog()
         {
@@ -23,7 +23,7 @@ namespace KZYHDotNetTraining.RestApi.Controllers
                   ,[BlogAuthor]
                   ,[BlogContent]
                   ,[DeleteFlag]
-              FROM [dbo].[Tbl_Blog]";
+              FROM [dbo].[Tbl_Blog] where [DeleteFlag]=0";
             SqlCommand cmd = new SqlCommand(query, connection);
             SqlDataReader reader = cmd.ExecuteReader();
             while (reader.Read())
@@ -33,6 +33,7 @@ namespace KZYHDotNetTraining.RestApi.Controllers
                 Console.WriteLine(reader["BlogAuthor"]);
                 Console.WriteLine(reader["BlogContent"]);
                 Console.WriteLine(reader["DeleteFlag"]);
+
                 //lst.Add(new BlogViewModel
                 //{
                 //    Id = Convert.ToInt32(reader["Id"]),
@@ -44,10 +45,10 @@ namespace KZYHDotNetTraining.RestApi.Controllers
 
                 var item = new BlogViewModel
                 {
-                    Id = Convert.ToInt32(reader["Id"]),
-                    Title = Convert.ToString(reader["Title"]),
-                    Author = Convert.ToString(reader["Author"]),
-                    Content = Convert.ToString(reader["Content"]),
+                    Id = Convert.ToInt32(reader["BlogId"]),
+                    Title = Convert.ToString(reader["BlogTitle"]),
+                    Author = Convert.ToString(reader["BlogAuthor"]),
+                    Content = Convert.ToString(reader["BlogContent"]),
                     DeleteFlag = Convert.ToBoolean(reader["DeleteFlag"]),
                 };
                 lst.Add(item);
@@ -69,10 +70,50 @@ namespace KZYHDotNetTraining.RestApi.Controllers
             return Ok();
         }
 
-        [HttpPatch]
-        public IActionResult PatchBlog()
+        [HttpPatch("{id}")]
+        public IActionResult PatchBlog(int id, BlogViewModel blog)
         {
-            return Ok();
+            string condition = "";
+            if (!string.IsNullOrEmpty(blog.Title))
+            {
+                condition += " [BlogTitle] = @BlogTitle ,";
+            }
+            if(!string.IsNullOrEmpty(blog.Author))
+            {
+                condition += " [BlogAuthor] = @BlogAuthor ,";
+            }
+            if (!string.IsNullOrEmpty(blog.Content))
+            {
+                condition += " [BlogContent] = @BlogContent ,";
+            }
+
+            if (condition.Length == 0)
+            {
+                return BadRequest("Invalid Parameters!");
+            }
+            condition= condition.Substring(0, condition.Length-2);
+            SqlConnection connection = new SqlConnection(_connectionString);
+            connection.Open();
+            string query = $@"UPDATE [dbo].[Tbl_Blog] SET {condition} WHERE [BlogId] = @BlogId";
+
+            SqlCommand cmd= new SqlCommand(query, connection);
+            cmd.Parameters.AddWithValue("@BlogId", id);
+            if (!string.IsNullOrEmpty(blog.Title))
+            {
+                cmd.Parameters.AddWithValue("@BlogTitle", blog.Title);
+            }
+            if (!string.IsNullOrEmpty(blog.Author))
+            {
+                cmd.Parameters.AddWithValue("@BlogAuthor", blog.Author);
+            }
+            if (!string.IsNullOrEmpty(blog.Content))
+            {
+                cmd.Parameters.AddWithValue("@BlogContent", blog.Content);
+            }
+
+            int result=cmd.ExecuteNonQuery();
+            connection.Close();
+            return Ok(result > 0 ? "Updating Successful!" : "Updating Failed!" );
         }
 
         [HttpDelete]
