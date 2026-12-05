@@ -3,6 +3,7 @@ using KZYHDotNetTraining.RestApi.ViewModel;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
+using System.Reflection.Metadata;
 
 namespace KZYHDotNetTraining.RestApi.Controllers
 {
@@ -58,16 +59,71 @@ namespace KZYHDotNetTraining.RestApi.Controllers
             return Ok(lst);
         }
 
-        [HttpPut]
-        public IActionResult Post()
+        [HttpPost]
+        public IActionResult Post(BlogViewModel blog)
         {
-            return Ok();
+            SqlConnection connection = new SqlConnection(_connectionString);
+            connection.Open();
+            string query = @"INSERT INTO [dbo].[Tbl_Blog]
+                                   ([BlogTitle]
+                                   ,[BlogAuthor]
+                                   ,[BlogContent])
+                             VALUES
+                                   (@BlogTitle, 
+                                   @BlogAuthor,
+                                   @BlogContent)";
+            SqlCommand cmd=new SqlCommand(query, connection);
+            cmd.Parameters.AddWithValue("@BlogTitle", blog.Title);
+            cmd.Parameters.AddWithValue("@BlogAuthor", blog.Author);
+            cmd.Parameters.AddWithValue("@BlogContent", blog.Content);
+            int result = cmd.ExecuteNonQuery();
+            connection.Close();
+            return Ok(result > 0 ? "Process Successful" : "Process Failed");
         }
 
-        [HttpPut]
-        public IActionResult PutBlog()
+        [HttpPut("{id}")]
+        public IActionResult PutBlog(int id,BlogViewModel blog)
         {
-            return Ok();
+            SqlConnection connection = new SqlConnection(_connectionString);
+            connection.Open();
+            string query = @"UPDATE [dbo].[Tbl_Blog]
+                           SET [BlogTitle] = @BlogTitle
+                              ,[BlogAuthor] = @BlogAuthor
+                              ,[BlogContent] = @BlogContent
+                         WHERE [BlogId]=@BlogId";
+            
+            SqlCommand cmd=new SqlCommand(query, connection);
+            cmd.Parameters.AddWithValue("@BlogId", id);
+            if (!string.IsNullOrEmpty(blog.Title))
+            {
+                cmd.Parameters.AddWithValue("@BlogTitle", blog.Title);
+            }
+            else
+            {
+                return BadRequest();
+            }
+
+            if (!string.IsNullOrEmpty(blog.Author))
+            {
+                cmd.Parameters.AddWithValue("@BlogAuthor", blog.Author);
+            }
+            else
+            {
+                return BadRequest();
+            }
+
+            if (!string.IsNullOrEmpty(blog.Content))
+            {
+                cmd.Parameters.AddWithValue("@BlogContent", blog.Content);
+            }
+            else
+            {
+                return BadRequest();
+            }
+
+            int result = cmd.ExecuteNonQuery();
+            connection.Close();
+            return Ok(result>0 ? "Updating Successful" : "Updating Failed");
         }
 
         [HttpPatch("{id}")]
@@ -116,10 +172,21 @@ namespace KZYHDotNetTraining.RestApi.Controllers
             return Ok(result > 0 ? "Updating Successful!" : "Updating Failed!" );
         }
 
-        [HttpDelete]
-        public IActionResult DeleteBlog()
+        [HttpDelete("{id}")]
+        public IActionResult DeleteBlog(int id)
         {
-            return Ok();
+            SqlConnection connection = new SqlConnection(_connectionString);
+            connection.Open();
+            string query = @"UPDATE [dbo].[Tbl_Blog]
+                           SET [DeleteFlag] = 1
+                         WHERE [BlogId]=@BlogId";
+
+            SqlCommand cmd = new SqlCommand(query, connection);
+            cmd.Parameters.AddWithValue("@BlogId", id);
+
+            int result = cmd.ExecuteNonQuery();
+            connection.Close();
+            return Ok(result > 0 ? "Deleting Successful" : "Deleting Failed");
         }
 
     }
