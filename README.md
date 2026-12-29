@@ -90,3 +90,8 @@ Backend API
 
 data model (data access, database) 10 column
 view model (frontend return data) 2 column
+
+---------------
+
+C# Basic
+MSSQL Basic
