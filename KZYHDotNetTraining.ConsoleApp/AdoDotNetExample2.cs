@@ -46,10 +46,7 @@ namespace KZYHDotNetTraining.ConsoleApp
                           ,[DeleteFlag]
                       FROM [dbo].[Tbl_Blog] where [BlogId]=@BlogId";
 
-            SqlParameterModel model = new SqlParameterModel();
-            model.ParameterName = "@BlogId";
-            model.Value = id;
-            var dt = _adoDotNetServices.Query(query, [model]);
+            var dt = _adoDotNetServices.Query(query, new SqlParameterModel("@BlogId",id));
 
             if (dt.Rows.Count == 0)
             {
@@ -86,16 +83,11 @@ namespace KZYHDotNetTraining.ConsoleApp
            ,@BlogContent
            ,0)";
 
-            SqlParameterModel model1 = new SqlParameterModel();
-            model1.ParameterName = "@BlogTitle";
-            model1.Value = title;
-            SqlParameterModel model2 = new SqlParameterModel();
-            model2.ParameterName = "@BlogAuthor";
-            model2.Value = author;
-            SqlParameterModel model3 = new SqlParameterModel();
-            model3.ParameterName = "@BlogContent";
-            model3.Value = content;
-            var result = _adoDotNetServices.ExecuteQuery(query, [model1, model2, model3]);
+            var result = _adoDotNetServices.ExecuteQuery(query,
+                new SqlParameterModel("@BlogTitle", title),
+                new SqlParameterModel("@BlogAuthor", author),
+                new SqlParameterModel("@BlogContent", content));
+
             Console.WriteLine(result == 1 ? "Saving Successful." : "Saving Failed.");
         }
 
@@ -120,20 +112,13 @@ namespace KZYHDotNetTraining.ConsoleApp
                                   ,[DeleteFlag] = 0
                              WHERE BlogId=@BlogId";
 
-            SqlParameterModel model1 = new SqlParameterModel();
-            model1.ParameterName = "@BlogId";
-            model1.Value = id;
-            SqlParameterModel model2 = new SqlParameterModel();
-            model2.ParameterName = "@BlogTitle";
-            model2.Value = title;
-            SqlParameterModel model3 = new SqlParameterModel();
-            model3.ParameterName = "@BlogAuthor";
-            model3.Value = author;
-            SqlParameterModel model4 = new SqlParameterModel();
-            model4.ParameterName = "@BlogContent";
-            model4.Value = content;
 
-            var result = _adoDotNetServices.ExecuteQuery(query, [model1, model2, model3, model4]);
+            var result = _adoDotNetServices.ExecuteQuery(query, 
+                new SqlParameterModel("@BlogId", id),
+                new SqlParameterModel("@BlogTitle", title),
+                new SqlParameterModel("@BlogAuthor", author),
+                new SqlParameterModel("@BlogContent", content));
+
             Console.WriteLine(result == 1 ? "Update Successful." : "Update Failed.");
         }
 
@@ -145,9 +130,11 @@ namespace KZYHDotNetTraining.ConsoleApp
                                SET [DeleteFlag] = 1
                              WHERE BlogId=@BlogId";
             SqlParameterModel model = new SqlParameterModel();
-            model.ParameterName = "@BlogId";
-            model.Value = id;
-            var result = _adoDotNetServices.ExecuteQuery(queryInsert, [model]);
+            var result = _adoDotNetServices.ExecuteQuery(queryInsert, new SqlParameterModel
+            {
+                ParameterName="@BlogId",
+                Value=id
+            });
             Console.WriteLine(result == 1 ? "Delete Successful." : "Delete Failed.");
         }
     }
