@@ -6,5 +6,6 @@
   <Project Path="KZYHDotNetTraining.ConsoleApp2/KZYHDotNetTraining.ConsoleApp2.csproj" Id="20b65b69-068e-433c-8693-50fab9ec4b9e" />
   <Project Path="KZYHDotNetTraining.Database/KZYHDotNetTraining.Database.csproj" Id="befa8a36-4e63-485c-a3b0-cd5b717bfc40" />
   <Project Path="KZYHDotNetTraining.RestApi/KZYHDotNetTraining.RestApi.csproj" Id="390b2b46-c8b7-41ac-b640-060be336c6fe" />
+  <Project Path="KZYHDotNetTraining.Shared/KZYHDotNetTraining.Shared.csproj" Id="ffe04392-b92a-44b6-b553-6efa3b0d6f87" />
   <Project Path="ToDoList/ToDoList.csproj" Id="d1a2bcbf-7f4f-4aab-9c43-253419dfec70" />
 </Solution>

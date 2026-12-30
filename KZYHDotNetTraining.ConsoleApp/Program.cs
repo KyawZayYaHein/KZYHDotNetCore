@@ -19,7 +19,7 @@ Console.WriteLine("Hello, World!");
 
 AdoDotNetExample adoDotNetExample=new AdoDotNetExample();
 //adoDotNetExample.Read();
-adoDotNetExample.Create();
+//adoDotNetExample.Create();
 //adoDotNetExample.Edit();
 //adoDotNetExample.Update();
 //adoDotNetExample.Delete();
@@ -38,6 +38,10 @@ EFCoreExample eFCoreExample = new EFCoreExample();
 //eFCoreExample.Create("TestBook", "TestAuthor", "TestContent");
 //eFCoreExample.Update(4, "Testing", "Author", "TestContent");
 //eFCoreExample.Delete(5);
+
+AdoDotNetExample2 adoDotNetExample2 = new AdoDotNetExample2();
+adoDotNetExample2.Read();
+adoDotNetExample2.ReadBy();
 
 
 
